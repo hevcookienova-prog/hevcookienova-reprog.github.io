@@ -30,8 +30,8 @@
     { "src": "Icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "screenshots": [
-    { "src": "Screenshot/wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "KomaPaint works manager" },
-    { "src": "Screenshot/narrow.png", "sizes": "750x1334", "type": "image/png", "form_factor": "narrow", "label": "KomaPaint on a phone" }
+    { "src": "screenshots/wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "KomaPaint works manager" },
+    { "src": "screenshots/narrow.png", "sizes": "750x1334", "type": "image/png", "form_factor": "narrow", "label": "KomaPaint on a phone" }
   ],
   "shortcuts": [
     {
