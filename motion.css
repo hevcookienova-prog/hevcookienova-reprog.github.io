@@ -1,0 +1,101 @@
+/* ================= UI motion: transitions + entrances for the whole interface =================
+   Loaded after style.css. Pure CSS except where motion.js is noted. Turned off by "reduce motion". */
+:root{
+  --ease:cubic-bezier(.2,.8,.2,1);          /* smooth settle */
+  --spring:cubic-bezier(.34,1.56,.64,1);    /* small overshoot */
+  --t-fast:.12s; --t:.2s; --t-slow:.38s;
+}
+
+/* ---------- hover / press feedback on every control ---------- */
+.tool,.cmdbar button,.menubar nav span,.layer-btns button,.layer-foot button,.panel>header em,.pmin,
+.layer,.item,.m-cat,.m-circle,.m-pill button,.m-dock button,.m-cell,.sd-x,.btn,select,.swatch,.eye,.chip,.tab,
+.atl-b,.fm-item,.lv-scroll button{
+  transition:background-color var(--t) var(--ease),box-shadow var(--t) var(--ease),color var(--t) var(--ease),
+             transform var(--t-fast) var(--ease),opacity var(--t) var(--ease),border-color var(--t) var(--ease);
+}
+.tool .ic,.cmdbar button .ic,.layer-btns button .ic,.layer-foot button .ic{transition:transform var(--t) var(--spring)}
+.tool:hover .ic,.cmdbar button:hover .ic,.layer-btns button:hover .ic,.layer-foot button:hover .ic{transform:scale(1.14)}
+.tool:active,.cmdbar button:active,.layer-btns button:active,.layer-foot button:active,.btn:active,.sd-x:active{transform:scale(.9)}
+.swatch:hover{transform:scale(1.08) rotate(-3deg)} .swatch:active{transform:scale(.94)}
+.menubar nav span:active{transform:scale(.95)}
+.tab:hover{transform:translateY(-1px)}
+.layer:hover{transform:translateX(2px)}
+.eye:active{transform:scale(.8)}
+
+/* selected states pop in when they appear (animation restarts each time the class is applied) */
+.tool.active,.tool.on,.iconbar .tool.open,.layer-btns button.on{animation:mm-pop .32s var(--spring)}
+.m-cat.on{animation:mm-pop .28s var(--spring)}
+.layer.active{animation:mm-flash .5s var(--ease)}
+.tab.active{animation:mm-rise .25s var(--ease)}
+@keyframes mm-pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes mm-flash{0%{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--accent) 35%,transparent)}100%{box-shadow:inset 0 0 0 999px transparent}}
+@keyframes mm-rise{from{transform:translateY(4px);opacity:.5}to{transform:none;opacity:1}}
+
+/* ---------- sliders ---------- */
+.slider i::after{transition:transform var(--t-fast) var(--spring),box-shadow var(--t) var(--ease)}
+.slider:hover i::after{transform:scale(1.2)}
+.slider:active i::after{transform:scale(1.45);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}
+
+/* ---------- app start: bars slide in one after another ---------- */
+.menubar{animation:mm-down .45s var(--ease) backwards}
+.cmdbar{animation:mm-down .45s var(--ease) .06s backwards}
+.toolbox{animation:mm-right .5s var(--ease) .1s backwards}
+.tooloptions{animation:mm-down .45s var(--ease) .14s backwards}
+.canvas-wrap{animation:mm-fade .6s ease .18s backwards}
+.dock{animation:mm-left .5s var(--ease) .16s backwards}
+.status{animation:mm-up .45s var(--ease) .2s backwards}
+.canvas-area .canvas{animation:mm-paper .6s var(--ease) .25s backwards}
+.toolscroll .tool{animation:mm-pop-in .4s var(--spring) backwards}
+.toolscroll .tool:nth-child(1){animation-delay:.15s}.toolscroll .tool:nth-child(2){animation-delay:.18s}.toolscroll .tool:nth-child(3){animation-delay:.21s}
+.toolscroll .tool:nth-child(4){animation-delay:.24s}.toolscroll .tool:nth-child(5){animation-delay:.27s}.toolscroll .tool:nth-child(n+6){animation-delay:.3s}
+@keyframes mm-down{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes mm-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mm-left{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes mm-right{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes mm-fade{from{opacity:0}to{opacity:1}}
+@keyframes mm-paper{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}   /* opacity/filter only: the page's transform is the canvas view */
+@keyframes mm-pop-in{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+
+/* ---------- floating panels, menus, dialogs, toasts, sheets ---------- */
+.panel.floating{animation:mm-panel .28s var(--spring)}
+@keyframes mm-panel{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+.panel.dragging{box-shadow:0 14px 34px rgba(0,0,0,.5);transition:box-shadow var(--t)}
+
+.appmenu{transform-origin:top left;animation:mm-menu .16s var(--ease)}
+.appmenu .fm-item{animation:mm-item .22s var(--ease) backwards}
+.appmenu .fm-item:nth-child(1){animation-delay:.01s}.appmenu .fm-item:nth-child(2){animation-delay:.03s}.appmenu .fm-item:nth-child(3){animation-delay:.05s}
+.appmenu .fm-item:nth-child(4){animation-delay:.07s}.appmenu .fm-item:nth-child(5){animation-delay:.09s}.appmenu .fm-item:nth-child(6){animation-delay:.11s}
+.appmenu .fm-item:nth-child(7){animation-delay:.13s}.appmenu .fm-item:nth-child(n+8){animation-delay:.15s}
+@keyframes mm-menu{from{opacity:0;transform:scale(.94) translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes mm-item{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+
+#saveDlg{animation:mm-fade .2s ease}
+#saveDlg .sd-box{animation:mm-dialog .3s var(--spring)}
+@keyframes mm-dialog{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
+#launcher:not([hidden]){animation:mm-fade .35s ease}
+.lv-scroll>*{animation:mm-up .4s var(--ease) backwards}
+
+.toast{animation:mm-toast .3s var(--spring) backwards,mm-toast-out .35s ease 4.6s forwards}
+@keyframes mm-toast{from{opacity:0;transform:translateX(-50%) translateY(16px) scale(.92)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes mm-toast-out{to{opacity:0;transform:translateX(-50%) translateY(10px)}}
+
+body.mobile-ui .m-tools.show{animation:mm-sheet .3s var(--ease)}
+@keyframes mm-sheet{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+body.mobile-ui .panel.m-open{animation:mm-sheet .3s var(--ease)}
+body.mobile-ui .m-top,body.mobile-ui .m-dock{animation:mm-fade .5s ease .1s backwards}
+.anim-tl{animation:mm-sheet .3s var(--ease)}
+.atl-b:hover{transform:scale(1.1)}
+
+/* exit: motion.js keeps a closing dialog / menu on screen for a moment and adds this class */
+.mm-out{pointer-events:none!important;animation:mm-out .16s ease forwards!important}
+#saveDlg.mm-out .sd-box{animation:mm-dialog-out .16s ease forwards!important}
+@keyframes mm-out{to{opacity:0}}
+@keyframes mm-dialog-out{to{opacity:0;transform:translateY(12px) scale(.96)}}
+
+/* ---------- smooth light / dark switch (motion.js adds .mm-theme for a moment) ---------- */
+/* PERF: the 0.35s cross-fade ran a transition on every element (1000+) of the page, so a theme switch stuttered; the switch is instant now */
+
+/* ---------- respect the system "reduce motion" setting ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
