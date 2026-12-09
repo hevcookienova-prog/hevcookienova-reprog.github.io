@@ -1,1 +1,8 @@
-[]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.hevcookienova_prog.twa",
+        "sha256_cert_fingerprints": ["1C:89:81:BB:6A:81:9E:25:BD:51:6B:7B:1F:C7:AC:F4:19:26:E3:0C:8C:A3:A5:89:62:48:69:90:F5:69:B8:57"]
+      }
+    }]
