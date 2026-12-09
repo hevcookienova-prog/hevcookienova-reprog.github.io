@@ -1,0 +1,119 @@
+/* ================= Editor motion: touch highlights + transitions for the whole drawing screen =================
+   Loaded last. Keyframes use the individual `translate` property so they never fight a control's own transform
+   (the phone dock and sheets are centred with translateX(-50%)). Reduce-motion: handled at the end of motion.css. */
+
+/* ---------- touch highlight on every control (same soft bloom as the phone UI / Works Menu) ---------- */
+.mb-btn,.mb-menu,.mb-logo,.mm-row,.mm-tile,.mm-rail button,.mm-crumb,.mm-x,.layer-btns button,.layer-foot button,.pmin,.panel>header em,.tooloptions .xbtn,.sd-x,
+#saveDlg .btn,.tab,.atl-b{position:relative;-webkit-tap-highlight-color:transparent}
+.mb-btn::before,.mb-menu::before,.mb-logo::before,.mm-row::before,.mm-tile::before,.mm-rail button::before,.mm-crumb::before,.mm-x::before,
+.layer-btns button::before,.layer-foot button::before,.pmin::before,.panel>header em::before,.tooloptions .xbtn::before,.sd-x::before,#saveDlg .btn::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;background:var(--press);opacity:0;pointer-events:none;
+  transform:scale(.7);transition:opacity .4s ease,transform .4s ease}
+.mb-btn:active:not(:disabled)::before,.mb-menu:active::before,.mb-logo:active::before,.mm-row:active:not(:disabled)::before,.mm-tile:active:not(:disabled)::before,
+.mm-rail button:active::before,.mm-crumb:active::before,.mm-x:active::before,.layer-btns button:active::before,.layer-foot button:active::before,.pmin:active::before,
+.panel>header em:active::before,.tooloptions .xbtn:active::before,.sd-x:active::before,#saveDlg .btn:active:not(:disabled)::before{
+  opacity:1;transform:scale(1);transition:opacity .06s ease,transform .12s ease-out}
+/* toolbox tools already use ::before / ::after for the active marker, so they flash their background instead */
+.tool:active,.iconbar .tool:active{background:var(--press);transition-duration:.06s}
+.swatch:active{filter:brightness(1.2)}
+.layer:active{background:var(--press)}
+.item:active{background:var(--press)}
+.mb-menu:active{transform:scale(.96)}
+.mm-row:active:not(:disabled){transform:scale(.99)}
+
+/* ---------- richer hover / state motion ---------- */
+.mb-btn .ic,.mb-menu .ic,.mm-rail button .ic{transition:transform .22s var(--spring)}
+.mb-btn:hover:not(:disabled) .ic,.mb-menu:hover .ic,.mm-rail button:hover .ic{transform:scale(1.14)}
+.mb-menu[aria-expanded="true"] .ic{transform:rotate(90deg) scale(1.1)}
+#mbTheme:active .ic{transform:rotate(40deg) scale(.85)}
+.mb-mark{transition:transform .4s var(--spring)}
+.mb-logo:hover .mb-mark{transform:rotate(90deg) scale(1.12)}
+.mb-pill{transition:background-color .2s var(--ease)}
+.mb-doc b,.mb-doc small{transition:opacity .25s ease}
+.mb-zoom{transition:background-color .2s var(--ease),transform .12s var(--ease)}
+.mb-zoom.tick{animation:ed-tick .26s var(--ease)}
+@keyframes ed-tick{0%{transform:scale(1.14)}100%{transform:none}}
+.tool.active .ic,.iconbar .tool.open .ic{animation:mm-pop .34s var(--spring)}
+.tool.active::before,.iconbar .tool.open::before{animation:ed-bar .28s var(--spring)}
+@keyframes ed-bar{from{transform:scaleY(.2);opacity:0}to{transform:none;opacity:1}}
+.swatch div{transition:transform .25s var(--spring),background-color .2s ease}
+.swatch:hover .fg{transform:translate(-1px,-1px)}
+.panel>header{transition:background-color .2s var(--ease)}
+.panel .item.active,.panel .layer.active{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+.slider i{transition:none}                   /* the fill follows the finger; only the thumb eases */
+.tooloptions .opt>b{transition:background-color .2s ease,transform .15s var(--spring)}
+.tooloptions .opt:has(.slider:active)>b{transform:scale(1.12);background:var(--mm-accent-soft)}
+.layers .layer.lay-new{animation:ed-layer-in .4s var(--spring)}
+@keyframes ed-layer-in{from{opacity:0;translate:0 -14px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+
+/* ---------- tool options bar: contents re-enter when the tool / brush changes ---------- */
+.tooloptions.ed-swap>*{animation:ed-opt .26s var(--ease) backwards}
+.tooloptions.ed-swap>*:nth-child(2){animation-delay:.03s}.tooloptions.ed-swap>*:nth-child(3){animation-delay:.06s}
+.tooloptions.ed-swap>*:nth-child(4){animation-delay:.09s}.tooloptions.ed-swap>*:nth-child(n+5){animation-delay:.12s}
+@keyframes ed-opt{from{opacity:0;translate:-10px 0}to{opacity:1;translate:0 0}}
+
+/* ---------- canvas: zoom / fit / rotate from buttons glide instead of jumping (not during finger gestures) ---------- */
+.canvas.cv-ease{transition:transform .32s var(--ease)}
+
+/* ---------- the Menu: staggered rows / tiles, springy open ---------- */
+.mm-panel{animation:mm2-in .26s var(--spring)}
+.mm-fresh .mm-rail button,.mm-page.in-fwd .mm-row,.mm-page.in-back .mm-row,.mm-fresh .mm-row,.mm-fresh .mm-tile,.mm-page.in-fwd .mm-tile,.mm-page.in-back .mm-tile{animation:ed-row .3s var(--ease) backwards}
+.mm-fresh .mm-tile,.mm-page.in-fwd .mm-tile,.mm-page.in-back .mm-tile{animation-name:ed-tile;animation-timing-function:var(--spring)}
+.mm-fresh .mm-rail button:nth-child(1),.mm-fresh .mm-row:nth-child(1),.mm-fresh .mm-tile:nth-child(1),.mm-page.in-fwd>*:nth-child(1) .mm-row{animation-delay:.02s}
+.mm-fresh .mm-rail button:nth-child(2),.mm-fresh .mm-row:nth-child(2),.mm-fresh .mm-tile:nth-child(2){animation-delay:.05s}
+.mm-fresh .mm-rail button:nth-child(3),.mm-fresh .mm-row:nth-child(3),.mm-fresh .mm-tile:nth-child(3){animation-delay:.08s}
+.mm-fresh .mm-rail button:nth-child(4),.mm-fresh .mm-row:nth-child(4),.mm-fresh .mm-tile:nth-child(4){animation-delay:.11s}
+.mm-fresh .mm-rail button:nth-child(5),.mm-fresh .mm-row:nth-child(5),.mm-fresh .mm-tile:nth-child(5){animation-delay:.14s}
+.mm-fresh .mm-rail button:nth-child(6),.mm-fresh .mm-row:nth-child(6),.mm-fresh .mm-tile:nth-child(6){animation-delay:.17s}
+.mm-fresh .mm-rail button:nth-child(n+7),.mm-fresh .mm-row:nth-child(n+7),.mm-fresh .mm-tile:nth-child(n+7){animation-delay:.2s}
+.mm-page.in-fwd .mm-row:nth-child(n+2),.mm-page.in-back .mm-row:nth-child(n+2){animation-delay:.04s}
+.mm-page.in-fwd .mm-row:nth-child(n+4),.mm-page.in-back .mm-row:nth-child(n+4){animation-delay:.08s}
+.mm-page.in-fwd .mm-row:nth-child(n+7),.mm-page.in-back .mm-row:nth-child(n+7){animation-delay:.12s}
+@keyframes ed-row{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes ed-tile{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+.mm-rail button.on{animation:mm-pop .3s var(--spring)}
+.mm-rail button{transition:background-color .2s var(--ease),color .2s var(--ease),transform .12s var(--ease)}
+.mm-sw{transition:background-color .2s var(--ease)}
+.mm-root:not(.out) .mm-back{animation:mm-fade .2s ease}
+
+/* ---------- closing sheets / palettes fade away (motion.js-style ghost, see editor-motion.js) ---------- */
+.mm-ghost{pointer-events:none!important;animation:ed-ghost .2s ease forwards!important}
+.mm-ghost *{animation:none!important;pointer-events:none!important}
+@keyframes ed-ghost{to{opacity:0;translate:0 26px;scale:.97}}
+
+/* ---------- opening a work from the Works Menu: the editor assembles itself (class .ed-in is set by editor-motion.js) ---------- */
+body.ed-in .mbar{animation:ed-down .42s var(--ease) backwards}
+body.ed-in .toolbox{animation:ed-right .46s var(--ease) .06s backwards}
+body.ed-in .tooloptions{animation:ed-down .42s var(--ease) .1s backwards}
+body.ed-in .canvas-wrap{animation:mm-fade .5s ease .12s backwards}
+body.ed-in .dock{animation:ed-left .46s var(--ease) .1s backwards}
+body.ed-in .status{animation:ed-up .42s var(--ease) .16s backwards}
+body.ed-in .canvas-area .canvas{animation:mm-paper .6s var(--ease) .2s backwards}
+body.ed-in .toolscroll .tool{animation:mm-pop-in .4s var(--spring) backwards}
+body.ed-in .toolscroll .tool:nth-child(1){animation-delay:.12s}body.ed-in .toolscroll .tool:nth-child(2){animation-delay:.15s}body.ed-in .toolscroll .tool:nth-child(3){animation-delay:.18s}
+body.ed-in .toolscroll .tool:nth-child(4){animation-delay:.21s}body.ed-in .toolscroll .tool:nth-child(5){animation-delay:.24s}body.ed-in .toolscroll .tool:nth-child(n+6){animation-delay:.27s}
+body.ed-in.mobile-ui .m-top{animation:ed-down .42s var(--ease) .05s backwards}
+body.ed-in.mobile-ui .m-dock{animation:ed-up .46s var(--spring) .12s backwards}
+body.ed-in.mobile-ui .m-sliders{animation:ed-up .46s var(--ease) .18s backwards}
+body.ed-in.mobile-ui .tooloptions{animation:ed-down .42s var(--ease) .12s backwards}
+@keyframes ed-down{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
+@keyframes ed-up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes ed-left{from{opacity:0;translate:24px 0}to{opacity:1;translate:0 0}}
+@keyframes ed-right{from{opacity:0;translate:-24px 0}to{opacity:1;translate:0 0}}
+
+/* never animate while a stroke is going down */
+body.is-drawing .mb-btn::before,body.is-drawing .tool::before{transition:none}
+
+/* ================= About KomaPaint ================= */
+#saveDlg .sd-help .about{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:10px 6px 4px}
+.about-logo{display:grid;place-items:center;width:88px;height:88px;border-radius:26px;color:#fff;background:linear-gradient(135deg,var(--menu-hover),#8a6ae0);
+  box-shadow:0 12px 30px color-mix(in srgb,var(--menu-hover) 45%,transparent);animation:mm-pop-in .5s var(--spring) .1s backwards}
+.about-logo .ic{width:52px;height:52px;stroke-width:1.7}
+.about-name{margin:6px 0 0;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.02em;animation:ed-up .4s var(--ease) .15s backwards}
+.about-by{margin:2px 0 0;font-size:14px;line-height:1.5;animation:ed-up .4s var(--ease) .2s backwards}
+.about-by .by-old{opacity:.4}
+.about-by b{font-weight:800;font-size:inherit}
+.about-by em{font-style:normal}
+.about-dot{color:var(--muted);font-style:normal;line-height:1}
+.about-text{margin:0;max-width:34ch;font-size:13.5px;line-height:1.55;color:var(--text);animation:ed-up .4s var(--ease) .25s backwards}
+.about-lic{margin:4px 0 0;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);animation:ed-up .4s var(--ease) .3s backwards}
